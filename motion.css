@@ -1,12 +1,10 @@
 /* Transit details */
 .quick{position:relative;isolation:isolate}
-.local-train{position:absolute;inset:auto 0 100%;overflow:hidden;pointer-events:none;height:29px}
-.local-train svg{display:block;width:124px;height:28px;transform:translateX(-100%);filter:drop-shadow(0 2px 1px #072e301c)}
+.local-train,.progress{display:none}
 nav a{position:relative}
 nav a:after{content:"";position:absolute;bottom:-5px;left:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left}
 nav a:is(:hover,:focus-visible){text-decoration:none}
 nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
-@keyframes ride{to{transform:translateX(101vw)}}
 @keyframes arrive{from{opacity:0;transform:translateY(16px)}}
 @keyframes pin-drop{
  from{translate:0 -12px;opacity:0}
@@ -15,15 +13,24 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 }
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
 @media(prefers-reduced-motion:no-preference){
- .local-train svg{animation:ride 4.5s .25s ease-in-out both}
  .hero h1,.hero p,.hero .pill{animation:arrive .65s ease-out backwards}
  .hero p{animation-delay:.12s}
  .hero .pill{animation-delay:.22s}
  nav a:after,.quick svg,.stop:before,#rail path{transition:transform .26s,opacity .25s,background-color .2s}
  .quick a:is(:hover,:focus-visible) svg{transform:translateY(-4px) rotate(-7deg)}
  article:before{border-color:#e78d8066}
- .progress{position:absolute;left:2.4%;width:4px;top:0;height:100%;background:var(--red);transform-origin:top;z-index:1;pointer-events:none}
- .progress:after{content:"";position:absolute;bottom:-6px;left:-4px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #ed514633}
+ .progress:not([hidden]),.local-train{
+   display:block;position:absolute;left:2.4%;top:0;width:4px;pointer-events:none
+ }
+ .progress{background:var(--red);z-index:1}
+ .local-train{height:100%;z-index:3;clip-path:inset(0 -24px)}
+ .local-train svg{
+   position:absolute;left:50%;top:0;width:clamp(76px,8vw,120px);height:auto;
+   transform-origin:0 50%;filter:drop-shadow(0 1px 2px #103c3240);
+   transform:translateY(-50%) rotate(90deg) translateX(-100%)
+ }
+ section.current-stop:before{box-shadow:inset 0 0 0 3px white,0 0 0 6px #ec483a38}
+ @media(max-width:480px){.local-train svg{width:clamp(70px,20vw,88px)}}
  section:before{transition:background .25s,box-shadow .25s}
  section.passed:before{background:var(--red);box-shadow:inset 0 0 0 3px white}
  section.entered h2,.entered .card{animation:arrive .5s ease-out backwards}
@@ -38,10 +45,6 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .card:hover{transform:translateY(-5px);box-shadow:0 14px 24px #103c3224}
  .card:hover img{transform:scale(1.045)}
-}
-@media(max-width:760px){
- .local-train svg{width:92px;height:22px}
- .local-train{height:22px}
 }
 @media(prefers-reduced-motion:reduce){
  *:before,*:after{transition:none!important;animation:none!important}
