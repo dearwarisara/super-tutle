@@ -111,7 +111,7 @@ dialog button{width:44px;border-radius:50%;background:#eff3eb}
  .pill,#directions{font-size:14px;padding:0 13px;gap:6px}
  .hero .pill,#impact .pill,#lease .pill{min-height:48px;font-size:15px;padding:0 19px}
  .quick a{justify-content:start;font-size:14px;padding:12px 8px}
- .quick a:nth-child(even){padding-left:16px}
+ .quick a:nth-of-type(even){padding-left:16px}
  .links a,#reset{font-size:14px}
  #finder select,#finder input{font-size:16px}
  .card:after{width:28px;height:28px}
@@ -121,4 +121,4 @@ dialog button{width:44px;border-radius:50%;background:#eff3eb}
  #toggle .ui-icon{width:23px;height:23px}
  #finder #directions{padding:0 9px;font-size:13px}
 }
-@media(max-width:370px){.quick a,.quick a:nth-child(even){font-size:13px;gap:7px;padding:12px 6px}.quick svg{width:21px}}
+@media(max-width:370px){.quick a,.quick a:nth-of-type(even){font-size:13px;gap:7px;padding:12px 6px}.quick svg{width:21px}}

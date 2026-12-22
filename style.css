@@ -82,7 +82,7 @@ h1{font-size:17.8vw}
 .hero p{font-size:4.8vw;margin:18px 0}
 .quick{display:grid;grid-template-columns:1fr 1fr;padding:12px}
 .quick a{width:auto;justify-content:start;gap:10px;padding:14px;font-size:14px}
-.quick a:nth-child(3){border:none}
+.quick a:nth-of-type(3){border:none}
 .quick svg{width:24px}
 section{padding:40px 5% 40px 9%}
 section:before{top:46px}

@@ -1,0 +1,49 @@
+/* Transit details */
+.quick{position:relative;isolation:isolate}
+.local-train{position:absolute;inset:auto 0 100%;overflow:hidden;pointer-events:none;height:29px}
+.local-train svg{display:block;width:124px;height:28px;transform:translateX(-100%);filter:drop-shadow(0 2px 1px #072e301c)}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;bottom:-5px;left:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left}
+nav a:is(:hover,:focus-visible){text-decoration:none}
+nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+@keyframes ride{to{transform:translateX(101vw)}}
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}}
+@keyframes pin-drop{
+ from{translate:0 -12px;opacity:0}
+ 65%{translate:0 3px}
+ to{translate:0 0}
+}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
+@media(prefers-reduced-motion:no-preference){
+ .local-train svg{animation:ride 4.5s .25s ease-in-out both}
+ .hero h1,.hero p,.hero .pill{animation:arrive .65s ease-out backwards}
+ .hero p{animation-delay:.12s}
+ .hero .pill{animation-delay:.22s}
+ nav a:after,.quick svg,.stop:before,#rail path{transition:transform .26s,opacity .25s,background-color .2s}
+ .quick a:is(:hover,:focus-visible) svg{transform:translateY(-4px) rotate(-7deg)}
+ article:before{border-color:#e78d8066}
+ .progress{position:absolute;left:2.4%;width:4px;top:0;height:100%;background:var(--red);transform-origin:top;z-index:1;pointer-events:none}
+ .progress:after{content:"";position:absolute;bottom:-6px;left:-4px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #ed514633}
+ section:before{transition:background .25s,box-shadow .25s}
+ section.passed:before{background:var(--red);box-shadow:inset 0 0 0 3px white}
+ section.entered h2,.entered .card{animation:arrive .5s ease-out backwards}
+ .entered .card:nth-child(2){animation-delay:.08s}
+ .entered .card:nth-child(3){animation-delay:.16s}
+ .entered .card:nth-child(4){animation-delay:.24s}
+ .card{transition:transform .28s,box-shadow .28s}
+ .card:active{transform:scale(.97)}
+ dialog[open]{animation:pop .25s ease-out}
+ .stop[aria-pressed=true]:before{animation:pin-drop .4s ease-out}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .card:hover{transform:translateY(-5px);box-shadow:0 14px 24px #103c3224}
+ .card:hover img{transform:scale(1.045)}
+}
+@media(max-width:760px){
+ .local-train svg{width:92px;height:22px}
+ .local-train{height:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ *:before,*:after{transition:none!important;animation:none!important}
+ .card:hover img,.pill:hover,#directions:hover{transform:none}
+}
