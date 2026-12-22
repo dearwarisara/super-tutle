@@ -1,7 +1,16 @@
+@font-face{
+ font-family:"DM Sans";src:url("dm-sans.woff2") format("woff2");
+ font-style:normal;font-weight:100 1000;font-display:swap
+}
+@font-face{
+ font-family:"Noto Sans Thai";src:url("noto-sans-thai.woff2") format("woff2");
+ font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0E00-0E7F
+}
+:root{--type:"DM Sans","Noto Sans Thai",Arial,sans-serif}
 *{box-sizing:border-box}
 :root{--green:#103c32;--red:#db392f;--cream:#faf7ee;scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--green);font:16px Arial,sans-serif}
-a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;font-weight:700}
+body{margin:0;background:var(--cream);color:var(--green);font:400 16px/1.5 var(--type)}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit;font-weight:550}
 a:hover{text-decoration:underline;text-underline-offset:4px}
 button{background:none;border:0;padding:0}
 header,nav,.quick,.quick a,.links,#lease,footer{display:flex;align-items:center;justify-content:space-between;gap:2vw}
@@ -19,10 +28,10 @@ nav{gap:3vw}
 .hero path{fill:none;stroke-dasharray:520;animation:draw 1.4s ease-out}
 @keyframes draw{from{stroke-dashoffset:520}}
 .hero div{position:relative}
-h1,h2,strong{font-weight:1000;letter-spacing:-.055em;margin:0;line-height:1}
-h1{font-size:8.6vw;line-height:.9;-webkit-text-stroke:.29vw;letter-spacing:-.066em}
+h1,h2,strong{font-weight:680;letter-spacing:-.034em;margin:0;line-height:1.12}
+h1{font-size:8.25vw;line-height:.98;letter-spacing:-.036em;font-weight:780}
 h1 span{color:var(--red)}
-.hero p{font-size:2vw;font-weight:600;letter-spacing:-.04em;margin:2vw 0 3vw}
+.hero p{font-size:1.85vw;font-weight:450;letter-spacing:-.012em;line-height:1.4;margin:2vw 0 3vw}
 .quick,footer,#impact{background:var(--green);color:white}
 .quick{gap:0;padding:2vw 4%}
 .quick a{width:25%;justify-content:center;gap:1vw;font-size:1.6vw;padding:.7vw}
@@ -32,10 +41,10 @@ article{position:relative}
 article:before{content:'';position:absolute;left:2.4%;height:100%;border-left:4px solid var(--red);z-index:1}
 section{padding:5vw 6%;position:relative}
 section:before{content:'';position:absolute;left:calc(2.4% - 8px);top:calc(5vw + 1em);border-radius:50%;width:12px;height:12px;background:white;border:4px solid var(--red);z-index:2}
-h2{font-size:clamp(32px,4.2vw,84px);margin-bottom:2.5vw;-webkit-text-stroke:.07vw}
+h2{font-size:clamp(32px,4.2vw,84px);margin-bottom:2.5vw}
 .grid,.split{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.35vw}
-.card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;justify-content:space-between;aspect-ratio:1.5;padding:1.6vw;border-radius:16px;color:white;font-size:2vw;letter-spacing:-.04em;text-align:left;background:#e6ebdf}
-#products .card{aspect-ratio:.84;font-size:1.48vw}
+.card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;justify-content:space-between;aspect-ratio:1.5;padding:1.6vw;border-radius:16px;color:white;font-size:2vw;font-weight:620;line-height:1.2;letter-spacing:-.018em;text-align:left;background:#e6ebdf}
+#products .card{aspect-ratio:.84;font-size:1.38vw}
 .card img,.card:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
 .card:hover img{transform:scale(1.06)}
 .card:before{content:'';background:linear-gradient(transparent 50%,#031a15ed);z-index:-1}
@@ -69,8 +78,8 @@ nav.open{display:grid}
 .hero{height:auto;padding:36px 6% 67vw}
 .hero img{bottom:0;width:100%;height:64vw;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%,0 22%)}
 .hero>svg{display:none}
-h1{font-size:18vw;-webkit-text-stroke:.6vw}
-.hero p{font-size:5vw;margin:18px 0}
+h1{font-size:17.8vw}
+.hero p{font-size:4.8vw;margin:18px 0}
 .quick{display:grid;grid-template-columns:1fr 1fr;padding:12px}
 .quick a{width:auto;justify-content:start;gap:10px;padding:14px;font-size:14px}
 .quick a:nth-child(3){border:none}
@@ -88,4 +97,4 @@ h2{margin-bottom:22px}
 footer{padding:32px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-#products .card img{object-fit:contain;object-position:top} #products .card:before{background:linear-gradient(transparent 55%,#103c32 84%)} h1{letter-spacing:-.047em;-webkit-text-stroke:.19vw} @media(max-width:760px){h1{-webkit-text-stroke:.44vw}}
+#products .card img{object-fit:contain;object-position:top} #products .card:before{background:linear-gradient(transparent 55%,#103c32 84%)}
