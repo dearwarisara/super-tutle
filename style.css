@@ -13,9 +13,9 @@ nav{gap:3vw}
 .pill:hover{transform:translateY(-3px);text-decoration:none}
 .red{background:var(--red);color:white}
 .hero{position:relative;height:44vw;display:flex;align-items:center;padding-left:5%}
-.hero img,.hero svg{position:absolute;right:0;width:100%;height:100%}
+.hero img,.hero>svg{position:absolute;right:0;width:100%;height:100%}
 .hero img{object-fit:cover;width:71%;clip-path:polygon(30% 0,100% 0,100% 100%,0 100%,24% 55%,24% 16%)}
-.hero svg{fill:var(--cream);stroke:var(--red);stroke-width:5;pointer-events:none}
+.hero>svg{fill:var(--cream);stroke:var(--red);stroke-width:5;pointer-events:none}
 .hero path{fill:none;stroke-dasharray:520;animation:draw 1.4s ease-out}
 @keyframes draw{from{stroke-dashoffset:520}}
 .hero div{position:relative}
@@ -68,7 +68,7 @@ nav{display:none;position:absolute;inset:100% 0 auto;z-index:4;background:white;
 nav.open{display:grid}
 .hero{height:auto;padding:36px 6% 67vw}
 .hero img{bottom:0;width:100%;height:64vw;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%,0 22%)}
-.hero svg{display:none}
+.hero>svg{display:none}
 h1{font-size:18vw;-webkit-text-stroke:.6vw}
 .hero p{font-size:5vw;margin:18px 0}
 .quick{display:grid;grid-template-columns:1fr 1fr;padding:12px}
