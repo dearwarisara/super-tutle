@@ -1,0 +1,84 @@
+.inner .intro div{width:40%}
+.inner .intro img{mask-image:linear-gradient(to right,transparent 14%,black 41%);object-position:right}
+.intro h1{font-size:6.5vw}
+.intro p{max-width:24em}
+.intro b,.heading a{color:#be2b21}
+.intro b{font-size:2vw}
+.intro strong{display:block;font-size:3.8vw;margin-top:1.2vw}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6vw}
+#deals{margin:2.6vw 0}
+.offer,.document{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 3px 14px #103c320d;transition:transform .22s,box-shadow .22s;text-align:left}
+.offer:hover,.document:hover{transform:translateY(-4px);box-shadow:0 9px 25px #103c3220;text-decoration:none}
+.offer:not([hidden]){display:flex;flex-direction:column;padding-bottom:20px;position:relative}
+.offer img{width:100%;aspect-ratio:1.32;object-fit:contain;background:#f2ede3}
+.offer span{align-self:flex-start;padding:4px 12px;border-radius:20px;background:#ffdd96;font-size:13px;margin:18px 6% 0}
+.offer[data-kind="Turtle Café"] span{background:#c6e8ce}
+.offer[data-kind="Turtle Club"] span{background:#ebd6f5}
+.offer h3{font-size:clamp(19px,2vw,38px);line-height:1.14;letter-spacing:-.03em;margin:12px 6% 22px}
+.offer small{margin:auto 6% 0;font-weight:450}
+.offer:after,.document>span:last-child:after{content:'↗';position:absolute;bottom:14px;right:5%;border:1px solid;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center}
+#more{background:transparent;border:1px solid;color:#bd3025}
+#offers{padding-bottom:0}
+.quick{margin:2vw 6% 0;border-radius:16px;padding:1.6vw 0}
+.quick a{font-size:clamp(14px,1.45vw,26px)}
+.document{display:flex;flex-direction:column;background:#e2e8d5;padding:7%;font-size:clamp(18px,1.7vw,32px);font-weight:650;line-height:1.17;letter-spacing:-.025em}
+.document small{display:block;font-size:.76em;font-weight:450;letter-spacing:0;margin-top:6px}
+.document>span:last-child{width:100%;position:relative;padding-right:38px}
+.document>span:last-child:after{right:0;top:0;font-size:18px}
+button.document>span:last-child:after{content:'↓'}
+.paper{position:relative;display:block;width:76%;aspect-ratio:.74;margin:1% auto 10%;background:white;border-left:5px solid #eceae6;padding:6%;font-size:1.48vw;box-shadow:-7px 9px 12px #102e2a30;transform:perspective(900px) rotateY(9deg)}
+.paper img:first-child{display:block;width:23%;margin-bottom:10%}
+.paper img:last-child{position:absolute;inset:auto 0 0;width:100%;height:42%;object-fit:cover;clip-path:polygon(0 35%,100% 0,100% 100%,0 100%)}
+#set{padding-top:1vw}
+#set:before{top:3vw}
+.heading,#subscribe,dialog div{display:flex;align-items:center;gap:20px;justify-content:space-between}
+.heading{margin-bottom:2vw}
+.heading h2,#subscribe h2{margin:0}
+.heading a,#subscribe a{white-space:nowrap}
+.rows{border:1px solid #103c3233;overflow:hidden;border-radius:16px}
+.rows>*{display:flex;gap:2vw;padding:20px;width:100%;align-items:center;text-align:left;font-size:clamp(15px,1.4vw,24px)}
+.rows>*+*{border-top:1px solid #103c3233}
+.rows>*:hover{background:#ebeede;text-decoration:none}
+.rows time{white-space:nowrap;font-weight:400}
+.rows span{flex:1;border-left:1px solid #103c3255;padding-left:2vw}
+#subscribe{background:#e4ebd8;flex-wrap:wrap}
+#subscribe div{margin-right:auto}
+#subscribe a:last-child{color:var(--green);background:none;border:1px solid}
+dialog{width:min(94%,630px);text-align:left}
+dialog div{padding:18px 4px;border-top:1px solid #103c3233}
+dialog b{margin-right:auto}
+dialog a{white-space:nowrap;text-decoration:underline}
+@media(min-width:761px) and (max-width:1000px){
+ .offer small{font-size:11px}
+ .offer:after{display:none}
+ .quick a{font-size:13px}
+ .inner .intro img{object-position:85% center}
+ .intro p{font-size:15px}
+}
+@media(max-width:760px){
+ .inner .intro div{width:95%}
+ .inner .intro img{mask-image:none}
+ .intro h1{font-size:12vw}
+ .intro b{font-size:18px}
+ .intro strong{font-size:26px}
+ .tiles{grid-template-columns:1fr;gap:20px}
+ #deals{margin:20px 0}
+ .offer img{aspect-ratio:1.33}
+ .quick{margin:20px 5% 0 9%;padding:10px 2px}
+ .quick a,.quick a:nth-of-type(even){font-size:clamp(12px,3vw,16px);gap:5px;padding:8px 4px;justify-content:center}
+ .quick svg{width:18px}
+ .paper{font-size:5vw;width:65%}
+ .document{font-size:22px}
+ #set:before{top:17px}
+ .heading{flex-wrap:wrap;margin-bottom:20px;gap:8px}
+ .rows>*{display:grid;grid-template-columns:1fr auto;padding:16px}
+ .rows time{grid-column:1/-1}
+ .rows span{border:0;padding:0}
+ dialog div{flex-wrap:wrap}
+ dialog b{width:100%}
+ dialog h2{font-size:22px}
+}
+@media(min-width:500px) and (max-width:760px){
+ #deals{grid-template-columns:1fr 1fr}
+ .offer:after{display:none}
+}
