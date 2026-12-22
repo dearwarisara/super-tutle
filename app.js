@@ -26,33 +26,3 @@ dialog.querySelector('a').onclick=()=>dialog.close();
  a.innerHTML='<img alt="" src="'+(6+i)+'.webp">'+title;
  $('#stories').append(a);
 });
-function lines(name){
- if(name==='BTS Siam')return ['Sukhumvit','Silom'];
- if(name.includes('Yellow Line'))return ['Yellow Line'];
- if(!name.startsWith('BTS ')||name.includes('Visionary'))return ['Other locations'];
- return [/Saint Louis|Saphan Taksin|Sala Daeng|Chong Nonsi|National Stadium|Surasak|Krung Thonburi/.test(name)?'Silom':'Sukhumvit'];
-}
-const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-function render(){
- const term=$('#query').value.trim(),line=$('#line').value;
- const matches=stores.filter(([name,address])=>(!line||lines(name).includes(line))&&
- (!term||(normalize(term)&&normalize(name+address).includes(normalize(term)))));
- $('#count').textContent=matches.length?'Turtle Shop · '+matches.length+' locations':'No matches. Try another station or line.';
- $('#results').replaceChildren(...matches.map(([name,address,url,phone])=>{
-   const row=document.createElement('div');
-   const link=document.createElement('a');
-   link.textContent=name+' ↗';link.href=url;
-   const detail=document.createElement('small');
-   detail.textContent=address;
-   row.append(link,detail);
-   if(phone){
-     const tel=document.createElement('a');
-     tel.href='tel:'+phone;tel.textContent=phone;row.append(tel);
-   }
-   return row;
- }));
- $('#results').scrollTop=0;
-}
-$('#query').oninput=$('#line').onchange=render;
-render();
-

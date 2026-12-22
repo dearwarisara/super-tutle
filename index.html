@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Super Turtle — Life in Motion</title>
-<link rel="icon" href="0.svg"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="0.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="finder.css">
 <header><a href="#" class="brand"><img src="0.svg" alt="Super Turtle"></a>
 <button id="toggle" aria-expanded="false" aria-controls="nav">☰ Menu</button>
 <nav id="nav"><a href="#menu">Discover</a><a href="#business">Our Business</a><a href="#impact">Sustainability</a><a href="#ir">Investor Relations</a><a href="https://www.superturtle.co.th/th/home" lang="th">TH ↗</a></nav>
@@ -20,8 +20,12 @@
 <section id="finder" class="split"><div><h2>Your next stop<br>is Turtle.</h2>
 <input type="search" id="query" placeholder="Search station or district" aria-label="Search station or district">
 <select id="line" aria-label="Train line"><option value="">All locations</option><option>Sukhumvit</option><option>Silom</option><option>Yellow Line</option><option>Other locations</option></select>
-<a data-url="store-locations">All stores &amp; cafés ↗</a></div>
-<div><b id="count" aria-live="polite"></b><div id="results" tabindex="0"></div></div></section>
+<select id="choices" aria-label="Choose a branch"></select>
+<div class="links"><button id="reset">Reset ↺</button><a data-url="store-locations">All stores &amp; cafés ↗</a></div></div>
+<div id="branch" aria-live="polite"><small>TURTLE SHOP</small><strong id="station"></strong><p id="address"></p><div class="links"><a id="phone"></a><a id="directions">Directions ↗</a></div></div>
+<p id="empty" role="status" hidden>No matching stores. Try another station or line.</p>
+<div id="legend"><span>Sukhumvit</span><span>Silom</span><span>Yellow Line</span><small>Shop stations only</small></div>
+<div id="rail" role="group" aria-label="Select a station"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></section>
 <section id="business"><h2>More than a stop.</h2><div class="grid">
 <a class="card" data-url="businesses/retail-business/turtle-shop"><img src="9.png" alt="">Retail Business</a>
 <a class="card" data-url="businesses/leasing-business/leasing-space"><img src="10.png" alt="">Leasing Business</a></div>
@@ -33,4 +37,4 @@
 </article></main>
 <footer><strong>SUPER TURTLE</strong><a data-url="contact-us">Contact Us</a><a data-url="privacy-policy">Privacy Policy</a><a href="https://www.facebook.com/Turtleshopth/">Facebook ↗</a><a href="https://www.instagram.com/turtleshop_thailand/">Instagram ↗</a><small>Independent redesign concept</small></footer>
 <dialog><form method="dialog"><button aria-label="Close">×</button></form><img alt=""><h2></h2><a class="pill" href="#finder">Find a Store ↓</a></dialog>
-<script src="data.js"></script><script src="app.js"></script></html>
+<script src="data.js"></script><script src="app.js"></script><script src="finder.js"></script></html>
