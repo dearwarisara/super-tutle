@@ -9,12 +9,20 @@ $('#nav').onclick=()=>menu(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 const dialog=$('dialog');
 dialog.querySelector('a').onclick=()=>dialog.close();
-['Coffee Snow Foam','Signature Drinks','Quick Meals','Bakery & Snacks'].forEach((name,i)=>{
+[
+ ['Morning Boost','coffee.png','Turtle iced latte'],
+ ['Midday Recharge','sandwich.png','Chicken and egg sandwich'],
+ ['Evening Treat','croissant.png','Strawberry cream croissant']
+].forEach(([name,src,description])=>{
  const button=document.createElement('button');
  button.className='card';
- button.innerHTML='<img alt="" src="'+(i+2)+'.jpg">'+name;
+ const image=new Image();
+ image.src=src;
+ image.alt=description;
+ button.append(image,name);
  button.onclick=()=>{
-   dialog.querySelector('img').src=button.firstChild.src;
+   dialog.querySelector('img').src=src;
+   dialog.querySelector('img').alt=description;
    dialog.querySelector('h2').textContent=name;
    dialog.showModal();
  };
