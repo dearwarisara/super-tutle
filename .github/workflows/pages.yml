@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: mkdir public && cp *.html *.css *.js *.jpg *.png *.webp *.svg *.woff2 *-LICENSE.txt public/
+      - run: mkdir public && cp *.html *.css *.js *.jpg *.png *.webp *.svg *.woff2 *-LICENSE.txt public/ && cp -R bplus public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
